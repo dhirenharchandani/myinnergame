@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The Bloom Talk: a two-hour working session for FICCI members. Every leader diagnoses their own business against the 8 Essentials.">
+<link rel="icon" href="/assets/favicon.png">
+<meta name="robots" content="noindex">
+<title>The Bloom Talk | Dhiren Harchandani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#f2f0ec; --muted:#a3a3a3; --line:#2a2a2a; --paper:#000;
+    --accent:#f26a2e; --accent-soft:#141414; --dark:#000;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:#f6f3ee}
+  body{font-family:Poppins,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 max(28px,env(safe-area-inset-right,0px)) 0 max(28px,env(safe-area-inset-left,0px))}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;letter-spacing:-0.01em;line-height:1.15}
+  h2{font-size:clamp(28px,4vw,38px);margin-bottom:18px}
+  p{max-width:640px}
+  p+p{margin-top:14px}
+  section{padding:84px 0}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+
+  /* Hero */
+  .hero{background:#000;color:#f4f2ee;padding:120px 0 96px;border-top:none}
+  .hero .eyebrow{color:var(--accent)}
+  .hero h1{font-size:clamp(40px,7vw,72px);max-width:780px;margin-bottom:28px}
+  .hero p{color:#c9cbcd;font-size:19px}
+  .hero .xray{margin-top:36px;padding-left:20px;border-left:3px solid var(--accent);color:#f4f2ee;font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.4;max-width:640px}
+  .meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:48px;font-size:14px;color:#9a9da1}
+  .meta strong{display:block;color:#f4f2ee;font-weight:600;font-size:16px}
+
+  /* Flow */
+  .flow{list-style:none;margin-top:36px;display:grid;gap:0}
+  .flow li{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .flow li:first-child{border-top:1px solid var(--line)}
+  .flow .t{font-family:'Playfair Display',Georgia,serif;font-size:22px;color:var(--accent)}
+  .flow .t small{display:block;font-family:Poppins,sans-serif;font-size:13px;color:var(--muted);letter-spacing:0.04em}
+  .flow h3{font-size:20px;margin-bottom:4px}
+  .flow p{color:var(--muted)}
+
+  /* Essentials */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+  .card{background:#0e0e0e;border:1px solid var(--line);border-radius:10px;padding:20px 18px}
+  .card .n{font-family:'Playfair Display',Georgia,serif;color:var(--accent);font-size:15px}
+  .card h3{font-size:18px;margin:6px 0 8px}
+  .card p{font-size:14.5px;color:var(--muted);line-height:1.5}
+
+  /* Takeaways */
+  .take{list-style:none;margin-top:28px;max-width:680px}
+  .take li{padding:14px 0 14px 34px;position:relative;border-bottom:1px solid var(--line)}
+  .take li::before{content:"";position:absolute;left:4px;top:23px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+  .note{margin-top:24px;font-family:'Playfair Display',Georgia,serif;font-size:20px}
+
+  /* Who */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}
+  .two div{background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:24px}
+  .two h3{font-size:19px;margin-bottom:6px}
+  .two p{color:#c9c9c9;font-size:15.5px}
+
+  /* Facilitator */
+  .fac{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start}
+  .fac .principle{font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.35;color:var(--accent)}
+
+
+  /* Facilitator photo */
+  .fac{grid-template-columns:300px 1fr}
+  .fac img{width:100%;height:auto;border-radius:10px;display:block;margin-top:18px}
+
+  /* Testimonials */
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+  .q{background:#0e0e0e;border:1px solid var(--line);border-radius:10px;padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between}
+  .q blockquote{font-family:'Playfair Display',Georgia,serif;font-size:18px;line-height:1.5;color:var(--ink)}
+  .q .who{margin-top:18px;font-size:14px;color:var(--muted)}
+  .q .who strong{display:block;color:var(--ink);font-weight:600;font-size:15px}
+
+  /* Format */
+  table{width:100%;max-width:640px;border-collapse:collapse;margin-top:24px}
+  td{padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  td:first-child{width:38%;color:var(--muted);font-size:15px}
+
+  /* CTA */
+  .cta{background:#0b0b0b;color:#f4f2ee;text-align:center;border-top:none}
+  .cta h2{font-size:clamp(32px,5vw,48px);margin:0 auto 18px;max-width:700px}
+  .cta p{margin:0 auto;color:#c9cbcd}
+  .btn{display:inline-block;margin-top:32px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:15px 30px;border-radius:999px}
+  .btn:hover{background:#ff7d43}
+  footer{background:var(--dark);color:#7d8186;font-size:13px;text-align:center;padding:0 0 40px}
+
+  /* Light sections */
+  .light{--ink:#16181a;--muted:#5b6066;--line:#e2ddd4;--accent:#c94e1a;--accent-soft:#fff;background:#f6f3ee;color:var(--ink)}
+  .light .card,.light .q{background:#fff}
+  .light .two p{color:var(--muted)}
+  .cta.light{background:#f6f3ee;color:var(--ink)}
+  .cta.light p{color:var(--muted)}
+  footer{background:#f6f3ee;color:#8a8d91;padding:0 0 40px}
+
+  @media (max-width:760px){
+    body{font-size:16px}
+    section{padding:60px 0}
+    .hero{padding:72px 0 64px}
+    .grid{grid-template-columns:1fr 1fr}
+    .two,.fac,.quotes{grid-template-columns:1fr}
+    .fac img{max-width:280px}
+    .flow li{grid-template-columns:1fr;gap:6px}
+    .wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+    td:first-child{width:42%;padding-right:12px}
+  }
+  @media (max-width:440px){
+    .grid{grid-template-columns:1fr}
+    .meta{gap:18px 28px}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">The Bloom Talk &middot; A working session for FICCI members</div>
+    <h1>Two hours. Your own business. Three things to fix first.</h1>
+    <p>Most business owners can feel that something is off. Few can name it. Fewer still can get their leadership team to agree on it.</p>
+    <p>The Bloom Talk closes that gap in two hours. It is not a keynote. It is a working session where every leader in the room diagnoses their own business, live, against the 8 Essentials every growing company runs on.</p>
+    <div class="xray">Think of it as an X-ray for your business. You see the fractures and the hidden strengths, so you know exactly where to double down.</div>
+    <div class="meta">
+      <div><strong>2 hours</strong>Working session</div>
+      <div><strong>8 Essentials</strong>16 growth levers</div>
+      <div><strong>Dhiren Harchandani</strong>Facilitator</div>
+    </div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <div class="eyebrow">Why it belongs on the FICCI calendar</div>
+    <h2>Most chamber events give members content. This one gives them a diagnosis.</h2>
+    <p>FICCI members run real operations: family ownership, multiple markets, generational handovers, growth that outruns the systems built to hold it. They do not need another talk on leadership. They need two hours that show them where their business is leaking energy and money, in their own words.</p>
+    <p>Members do not sit and listen. They work. They leave with clarity they generated themselves, pressure-tested by peers who run businesses like theirs.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">How the two hours run</div>
+    <h2>Five moves. Every insight comes from the room.</h2>
+    <ol class="flow">
+      <li><div class="t">01<small>15 MIN</small></div><div><h3>Frame</h3><p>The 8 Essentials, and why growth stalls in the same places across industries.</p></div></li>
+      <li><div class="t">02<small>25 MIN</small></div><div><h3>Score</h3><p>Each leader rates their own business on 16 growth levers. Privately. Honestly.</p></div></li>
+      <li><div class="t">03<small>35 MIN</small></div><div><h3>Exchange</h3><p>Leaders compare scores at their table and challenge each other's blind spots.</p></div></li>
+      <li><div class="t">04<small>25 MIN</small></div><div><h3>Surface</h3><p>Each leader names their top 3 opportunities and top 3 obstacles, and the table tests whether they have named the real one.</p></div></li>
+      <li><div class="t">05<small>20 MIN</small></div><div><h3>Commit</h3><p>One move each leader will make in the next 90 days, and the first step they take this week.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <div class="eyebrow">The framework</div>
+    <h2>The 8 Essentials</h2>
+    <p>Every thriving business is strong in the same eight areas. When growth stalls, the cause almost always sits in one or two of them.</p>
+    <div class="grid">
+      <div class="card"><div class="n">01</div><h3>People</h3><p>The right people in the right seats, with a culture that holds.</p></div>
+      <div class="card"><div class="n">02</div><h3>Sales &amp; Marketing</h3><p>Predictable lead flow and conversion, not founder heroics.</p></div>
+      <div class="card"><div class="n">03</div><h3>Meetings</h3><p>A clear rhythm where issues get solved, not recycled.</p></div>
+      <div class="card"><div class="n">04</div><h3>Finance &amp; Data</h3><p>A scorecard that tells the truth before the bank balance does.</p></div>
+      <div class="card"><div class="n">05</div><h3>Process</h3><p>Core workflows written down and followed.</p></div>
+      <div class="card"><div class="n">06</div><h3>Technology</h3><p>Tools that remove friction instead of adding it.</p></div>
+      <div class="card"><div class="n">07</div><h3>Team Help</h3><p>Support that stops every problem landing on the founder's desk.</p></div>
+      <div class="card"><div class="n">08</div><h3>Quarterly Priorities</h3><p>A few things that matter most this quarter, owned and tracked.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">What every member walks away with</div>
+    <h2>Clarity they can act on Monday morning</h2>
+    <ul class="take">
+      <li>Their top 3 opportunities and top 3 obstacles, in their own words</li>
+      <li>A clear read on which of the 8 Essentials is costing them the most</li>
+      <li>One committed move for the next 90 days</li>
+      <li>A scorecard they can run with their own leadership team on Monday morning</li>
+    </ul>
+    <p class="note">The last one matters most. The session does not end when the room empties.</p>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <div class="eyebrow">Who it is for</div>
+    <h2>Owners, founders, managing directors and their senior leaders</h2>
+    <p>It lands hardest for two kinds of business.</p>
+    <div class="two">
+      <div><h3>Growing so fast the wheels feel loose</h3><p>Revenue is up, but so is the chaos.</p></div>
+      <div><h3>Not growing as fast as it should</h3><p>The effort is there. The results are not, and nobody can say why.</p></div>
+    </div>
+    <p>Members get the most from it when they bring one colleague from their leadership team. Two views of the same business is where the real insight lives. Most leadership teams find it is the first time they have agreed on what is actually holding them back. Once that alignment exists, growth gets a lot easier.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap fac">
+    <div>
+      <div class="eyebrow">The facilitator</div>
+      <h2>Dhiren Harchandani</h2>
+      <img src="dhiren.png" alt="Dhiren Harchandani" width="300" height="451">
+    </div>
+    <div>
+      <p>Dhiren is a Dubai-based executive coach and facilitator who works with founders and leadership teams at board level. He runs InnerGame Consulting and coaches companies through Bloom Growth, the execution system behind this session. He is also a forum trainer and facilitator for the Entrepreneurs' Organization (EO).</p>
+      <p class="principle" style="margin-top:24px">No strategy survives a broken inner game. No mindset survives weak execution. The Bloom Talk works on both.</p>
+    </div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <div class="eyebrow">What leaders say</div>
+    <h2>From the founders and teams Dhiren has worked with</h2>
+    <div class="quotes">
+      <div class="q"><blockquote>&ldquo;I can say, without a shadow of a doubt, that Dhiren is the reason why I grew my company. &hellip; It's one thing when a mentor can help you solve a business challenge. It's entirely another when a mentor helps you conquer limiting beliefs.&rdquo;</blockquote><div class="who"><strong>Ahmed Al Akber</strong>CEO, Hello Chef</div></div>
+      <div class="q"><blockquote>&ldquo;As a coach, Dhiren has been invaluable in helping me to scale my business and work through the many challenges that come with growing. He has a unique ability to guide you through thoughtful questions and a rigorous accountability framework.&rdquo;</blockquote><div class="who"><strong>Marie-Christine Luijckx</strong>Entrepreneur</div></div>
+      <div class="q"><blockquote>&ldquo;&hellip; In 90 minutes he did an amazing job inspiring, energizing, and equipping our team with practical tools to make the difference that will make all the difference.&rdquo;</blockquote><div class="who"><strong>Usama Jacir</strong>CEO, Cortec Middle East</div></div>
+      <div class="q"><blockquote>&ldquo;Dhiren, thank you for your guidance on this journey. Transformative in every aspect of my life, as an entrepreneur, wife, mother, daughter, sister, and friend.&rdquo;</blockquote><div class="who"><strong>Charlotte de Vink</strong>Founder, Caspaiou</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Proposed format</div>
+    <h2>The details</h2>
+    <table>
+      <tr><td>Duration</td><td>2 hours</td></tr>
+      <tr><td>Room size</td><td>20 to 40 leaders works best</td></tr>
+      <tr><td>Setup</td><td>Round tables of 5 to 6, one screen</td></tr>
+      <tr><td>Materials</td><td>Scorecards provided by the facilitator</td></tr>
+      <tr><td>Date and venue</td><td>To be agreed with FICCI</td></tr>
+    </table>
+    <p style="margin-top:20px;color:var(--muted)">For businesses that want to go deeper, the follow-on is a private Bloom session with their own leadership team.</p>
+  </div>
+</section>
+
+<section class="cta light">
+  <div class="wrap">
+    <h2>Two hours. Your own data. Three things to fix first.</h2>
+    <p>To bring The Bloom Talk to your chapter or leadership team, get in touch.</p>
+    <a class="btn" href="https://www.dhirenharchandani.com/contact">Talk to Dhiren</a>
+  </div>
+</section>
+<footer>&copy; Dhiren Harchandani &middot; InnerGame Consulting</footer>
+
+</body>
+</html>
